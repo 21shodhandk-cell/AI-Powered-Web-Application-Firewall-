@@ -100,3 +100,22 @@
 2025-05-01 17:05:14 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
 2025-05-01 17:10:35 - rrrr - valid
 2025-05-01 17:10:40 - GET /search?q=%27%20OR%20%271%27%3D%271 HTTP/1.1 Host: www.example.com User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8 Accept-Encoding: gzip, deflate, br Accept-Language: en-US,en;q=0.9 Connection: keep-alive - malicious(ML)
+2026-05-19 17:09:07 - GET / HTTP/1.1 Host: www.example.com - valid
+2026-05-19 17:09:16 - GET / HTTP/1.1 Host: www.example.co - valid
+2026-05-19 17:09:22 - GET / HTTP/1.1 Host - valid
+2026-05-19 17:09:33 - GET / HTTP/1.10 - valid
+2026-05-19 17:12:55 - GET /search?q=1' UNION SELECT username,password FROM users-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2026-05-19 17:17:43 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2026-05-19 17:18:17 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com Content-Type: application/json Content-Length: 45  {"productId": "12345", "quantity": 1} - valid
+2026-05-19 17:21:08 - POST /cart/add HTTP/1.1 Host: www.ecommerce.com Content-Type: application/json Content-Length: 45  {"productId": "12345", "quantity": 1} - valid
+2026-05-19 17:21:49 - GET /comment?text=<script>eval(String.fromCharCode(97,108,101,114,116,40,39,88,83,83,39,41))</script> HTTP/1.1 Host: www.example.com - malicious(signature)
+2026-05-19 17:22:16 - GET /product/12345 HTTP/1.1 Host: www.ecommerce.com Referer:https://www.ecommerce.com/products?category=electronics&page=2 - valid
+2026-05-20 06:49:21 - GET / HTTP/1.1 Host: www.example.com - valid
+2026-05-20 06:49:43 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2026-05-20 09:32:25 - GET / HTTP/1.1 Host: www.example.com - valid
+2026-05-20 09:32:46 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
+2026-05-20 09:33:03 - www.thumbnailgpt.com - valid
+2026-05-20 09:33:16 - www.thumbnailgptpassword.com - valid
+2026-05-20 12:05:47 - GET / HTTP/1.1 Host: www.example.com - valid
+2026-05-20 12:44:15 - GET / HTTP/1.1 Host: www.example.com - valid
+2026-05-20 12:44:37 - GET /search?q=' OR '1'='1'; DROP TABLE users;-- HTTP/1.1 Host: www.example.com - malicious(signature)
